@@ -101,7 +101,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </div>
                   </div>
                   
-                  <nav className="flex flex-col p-6 gap-2">
+                  <nav className="flex flex-col p-6 gap-2 flex-1">
                     {navLinks.map((link) => (
                       <Link key={link.href} href={link.href}>
                         <a
@@ -116,6 +116,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         </a>
                       </Link>
                     ))}
+                    
+                    {/* Mobile Delivery CTA */}
+                    <a 
+                      href="tel:6296336890"
+                      className="bg-primary text-black font-bold px-4 py-4 rounded-xl hover:bg-white hover:text-primary shadow-lg shadow-primary/40 transition-all flex items-center justify-center gap-2 text-lg uppercase tracking-wide mt-4 border-2 border-primary"
+                      onClick={() => setIsMobileOpen(false)}
+                    >
+                      <Phone className="h-5 w-5" />
+                      Order: 6296336890
+                    </a>
                   </nav>
                 </div>
               </SheetContent>
