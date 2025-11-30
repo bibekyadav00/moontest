@@ -145,8 +145,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-12 border-b border-white/10 pb-12 mb-12">
               <div className="space-y-2">
                  <h3 className="font-heading font-black text-4xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-orange-500">Daffodill's Foods</h3>
-                 <p className="text-white/60 max-w-md">Fueling the Engineering Souls with authentic flavors and hygienic meals.</p>
+                 <p className="text-white/60 max-w-md">Campus's cleanest, safest, and most hygienic food—made in a high-standard kitchen.</p>
               </div>
+              
+              <div className="flex flex-col gap-8">
+                 <nav className="flex flex-col sm:flex-row gap-6">
+                    <Link href="/menu">
+                       <a className="text-white/80 hover:text-primary font-bold uppercase tracking-wide text-sm transition-colors">Menu</a>
+                    </Link>
+                    <Link href="/about">
+                       <a className="text-white/80 hover:text-primary font-bold uppercase tracking-wide text-sm transition-colors">About</a>
+                    </Link>
+                 </nav>
               
               <div className="flex flex-col sm:flex-row gap-8">
                  <div>

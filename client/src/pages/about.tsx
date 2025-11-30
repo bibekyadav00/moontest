@@ -27,6 +27,7 @@ export default function About() {
           <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-medium dark:text-gray-400">
             Serving quality meals with a side of trust.
           </p>
+          <p className="text-primary font-bold text-2xl mt-6 italic">Great Taste, Clean Plates — Even Late!</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-16 items-start mb-32">
