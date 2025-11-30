@@ -148,15 +148,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                  <p className="text-white/60 max-w-md">Campus's cleanest, safest, and most hygienic food—made in a high-standard kitchen.</p>
               </div>
               
-              <div className="flex flex-col gap-8">
-                 <nav className="flex flex-col sm:flex-row gap-6">
-                    <Link href="/menu">
-                       <a className="text-white/80 hover:text-primary font-bold uppercase tracking-wide text-sm transition-colors">Menu</a>
-                    </Link>
-                    <Link href="/about">
-                       <a className="text-white/80 hover:text-primary font-bold uppercase tracking-wide text-sm transition-colors">About</a>
-                    </Link>
-                 </nav>
+              <nav className="flex flex-col sm:flex-row gap-6">
+                 <Link href="/menu">
+                    <a className="text-white/80 hover:text-primary font-bold uppercase tracking-wide text-sm transition-colors">Menu</a>
+                 </Link>
+                 <Link href="/about">
+                    <a className="text-white/80 hover:text-primary font-bold uppercase tracking-wide text-sm transition-colors">About</a>
+                 </Link>
+              </nav>
               
               <div className="flex flex-col sm:flex-row gap-8">
                  <div>
