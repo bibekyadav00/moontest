@@ -53,7 +53,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-8">
             <nav className="flex items-center gap-6">
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
@@ -69,6 +69,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
               ))}
             </nav>
+
+            {/* Delivery CTA Button */}
+            <a 
+              href="tel:6296336890"
+              className="bg-primary text-black font-black px-6 py-2 rounded-full hover:bg-white hover:text-primary shadow-lg shadow-primary/40 transition-all transform hover:scale-105 flex items-center gap-2 text-sm uppercase tracking-wide"
+            >
+              <Phone className="h-4 w-4" />
+              Order: 6296336890
+            </a>
           </div>
 
           {/* Mobile Nav */}
