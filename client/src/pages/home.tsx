@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { assets } from "@/lib/assets";
-import { MapPin, ArrowRight, Clock, Star, Utensils } from "lucide-react";
+import { MapPin, ArrowRight, Clock, Star, Utensils, BookOpen } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
@@ -92,7 +92,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <Link href="/menu">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-lg px-8 h-14 rounded-full shadow-xl shadow-primary/20 transition-all hover:scale-105 hover:shadow-2xl">
-                  <Utensils className="mr-2 h-5 w-5" /> Order Now
+                  <BookOpen className="mr-2 h-5 w-5" /> View Menu
                 </Button>
               </Link>
               <Button variant="outline" size="lg" className="bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/20 font-bold text-lg px-8 h-14 rounded-full transition-all" asChild>
@@ -117,7 +117,7 @@ export default function Home() {
       </section>
 
       {/* Location Card (Floating overlap) */}
-      <section className="relative z-30 -mt-20 container mx-auto px-4">
+      <section className="relative z-30 -mt-24 container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -130,21 +130,32 @@ export default function Home() {
             rel="noreferrer"
             className="group block"
           >
-            <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-xl overflow-hidden hover:shadow-primary/10 transition-all duration-500 ring-1 ring-border/50">
-              <CardContent className="p-0 flex flex-col md:flex-row">
-                <div className="bg-gradient-to-br from-primary to-orange-600 p-8 flex flex-col items-center justify-center md:w-1/3 text-white relative overflow-hidden">
-                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20" />
-                  <MapPin className="h-16 w-16 mb-4 relative z-10 group-hover:scale-110 transition-transform duration-300" />
-                  <h3 className="text-2xl font-heading font-bold relative z-10">Visit Us</h3>
+            <Card className="border-none shadow-2xl bg-card/95 backdrop-blur-xl overflow-hidden hover:shadow-primary/20 transition-all duration-500 ring-1 ring-border/50 rounded-3xl">
+              <CardContent className="p-0 flex flex-col md:flex-row h-[300px] md:h-[250px]">
+                {/* Map Image Section */}
+                <div className="relative md:w-1/2 overflow-hidden">
+                  <div className="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors z-10" />
+                  <img 
+                    src={assets.mapImage} 
+                    alt="Location Map" 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center z-20">
+                    <div className="bg-white/90 backdrop-blur-md p-4 rounded-full shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <MapPin className="h-8 w-8 text-primary" />
+                    </div>
+                  </div>
                 </div>
-                <div className="p-8 md:w-2/3 flex flex-col justify-center relative">
+
+                {/* Text Content Section */}
+                <div className="p-8 md:w-1/2 flex flex-col justify-center relative bg-card">
                    <ArrowRight className="absolute top-8 right-8 h-6 w-6 text-primary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300" />
-                  <h3 className="text-xl font-bold mb-2">Hall-12, NIT Durgapur</h3>
-                  <p className="text-muted-foreground mb-4">
+                  <h3 className="text-2xl font-heading font-bold mb-2 text-foreground">Find Us at Hall-12</h3>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
                     We are located centrally within the Hall 12 premises. Easy access for all students and staff.
                   </p>
-                  <span className="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2">
-                    Get Directions
+                  <span className="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">
+                    Get Directions <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>
               </CardContent>
@@ -189,7 +200,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.15 }}
               >
-                <Card className="group overflow-hidden h-full border-none shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 duration-500 bg-card ring-1 ring-border/50">
+                <Card className="group overflow-hidden h-full border-none shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 duration-500 bg-card ring-1 ring-border/50 rounded-2xl">
                   <div className="h-64 overflow-hidden relative">
                     <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors z-10" />
                     <img 
@@ -211,8 +222,8 @@ export default function Home() {
                   <CardContent>
                     <p className="text-muted-foreground mb-6 text-sm leading-relaxed">{item.description}</p>
                     <Link href="/menu">
-                      <Button className="w-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-bold">
-                        Order Now
+                      <Button className="w-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 font-bold rounded-xl py-6">
+                        View Details
                       </Button>
                     </Link>
                   </CardContent>
