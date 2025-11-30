@@ -14,17 +14,15 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Send, Star, MessageSquare } from "lucide-react";
+import { Send, Star, MessageSquare, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
 const formSchema = z.object({
-  name: z.string().min(2, {
-    message: "Name must be at least 2 characters.",
-  }),
-  email: z.string().email({
-    message: "Please enter a valid email address.",
-  }),
+  contact: z.string().optional().refine(
+    (val) => !val || /^[0-9]{10}$/.test(val),
+    { message: "Contact number must be 10 digits" }
+  ),
   rating: z.number().min(1, { message: "Please select a rating" }).max(5),
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
@@ -37,8 +35,7 @@ export default function Feedback() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: "",
-      email: "",
+      contact: "",
       rating: 0,
       message: "",
     },
@@ -116,34 +113,19 @@ export default function Feedback() {
               <CardContent className="p-8">
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <FormField
-                        control={form.control}
-                        name="name"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="font-bold uppercase text-xs tracking-wider">Name</FormLabel>
-                            <FormControl>
-                              <Input placeholder="John Doe" {...field} className="bg-secondary/50 h-14 rounded-xl border-transparent focus:border-primary/30 focus:bg-background transition-all font-medium" />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="font-bold uppercase text-xs tracking-wider">Email</FormLabel>
-                            <FormControl>
-                              <Input placeholder="john@example.com" {...field} className="bg-secondary/50 h-14 rounded-xl border-transparent focus:border-primary/30 focus:bg-background transition-all font-medium" />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
+                    <FormField
+                      control={form.control}
+                      name="contact"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="font-bold uppercase text-xs tracking-wider">Contact Number <span className="text-muted-foreground text-xs font-normal">(Optional)</span></FormLabel>
+                          <FormControl>
+                            <Input placeholder="9876543210" {...field} className="bg-secondary/50 h-14 rounded-xl border-transparent focus:border-primary/30 focus:bg-background transition-all font-medium" />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
                     
                     <FormField
                       control={form.control}
