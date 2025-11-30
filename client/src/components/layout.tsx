@@ -39,7 +39,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <a className="flex items-center gap-3 group">
               <div className="relative">
                 <div className="absolute inset-0 bg-primary/50 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <img src={assets.logo} alt="Logo" className="relative h-12 w-12 rounded-full object-cover border-2 border-primary/50 shadow-lg group-hover:scale-105 transition-transform duration-300" />
+                <img src={assets.logo} alt="Logo" className="relative h-14 w-14 rounded-full object-cover border-0 shadow-lg group-hover:scale-105 transition-transform duration-300" />
               </div>
               <div className="flex flex-col justify-center">
                 <span className="font-heading font-black leading-none text-xl md:text-2xl tracking-tight text-white drop-shadow-md">
@@ -84,7 +84,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <div className="flex flex-col items-center justify-center pt-12 pb-8 gap-4 bg-white/5">
                     <div className="relative">
                       <div className="absolute inset-0 bg-primary blur-2xl opacity-20 rounded-full" />
-                      <img src={assets.logo} alt="Logo" className="relative h-20 w-20 rounded-full border-2 border-white/20 shadow-xl" />
+                      <img src={assets.logo} alt="Logo" className="relative h-24 w-24 rounded-full border-0 shadow-xl" />
                     </div>
                     <div className="text-center">
                       <h3 className="font-heading font-bold text-xl tracking-tight text-white">HALL-12 Canteen</h3>

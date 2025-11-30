@@ -219,7 +219,7 @@ export default function Home() {
                 </h2>
              </div>
              <Link href="/menu">
-                <Button variant="secondary" className="rounded-full px-8 h-12 font-bold hover:bg-primary hover:text-white transition-all dark:bg-gray-900 dark:hover:bg-primary">
+                <Button className="rounded-full px-8 h-12 font-bold bg-primary text-black hover:bg-white hover:text-primary shadow-lg shadow-primary/40 transition-all dark:text-white dark:hover:text-black">
                    See All Dishes
                 </Button>
              </Link>
