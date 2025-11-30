@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { assets } from "@/lib/assets";
-import { MapPin, ArrowRight, Clock, Star, BookOpen, Phone, Zap } from "lucide-react";
+import { MapPin, Clock, Star, BookOpen, Phone } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
@@ -154,14 +154,14 @@ export default function Home() {
               rel="noreferrer"
               className="group block h-full"
             >
-              <Card className="h-full border-none shadow-2xl bg-card/50 backdrop-blur-2xl overflow-hidden hover:shadow-primary/20 transition-all duration-500 ring-1 ring-border/50 rounded-[2rem] group-hover:ring-primary/50 dark:bg-gray-900">
+              <Card className="h-full border-none shadow-2xl bg-card/50 dark:bg-gray-900/50 backdrop-blur-2xl overflow-hidden hover:shadow-primary/20 transition-all duration-500 ring-1 ring-border/50 dark:ring-gray-700 rounded-[2rem] group-hover:ring-primary/50">
                 <CardContent className="p-0 flex flex-col md:flex-row h-full min-h-[300px]">
                   <div className="relative md:w-1/2 overflow-hidden h-56 md:h-auto">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
                     <img 
                       src={assets.mapImage} 
                       alt="Location Map" 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute bottom-6 left-6 z-20">
                        <span className="bg-white text-black text-xs font-black uppercase px-3 py-1 rounded-full mb-2 inline-block">Navigation</span>
@@ -170,8 +170,8 @@ export default function Home() {
                   </div>
 
                   <div className="p-8 md:w-1/2 flex flex-col justify-center bg-gradient-to-br from-card to-secondary/50 dark:from-gray-800 dark:to-gray-900">
-                    <h3 className="text-3xl font-heading font-black mb-4 uppercase leading-none">Find Us <br/> on Campus</h3>
-                    <p className="text-muted-foreground mb-8 font-medium">
+                    <h3 className="text-3xl font-heading font-black mb-4 uppercase leading-none dark:text-white">Find Us <br/> on Campus</h3>
+                    <p className="text-muted-foreground dark:text-gray-400 mb-8 font-medium">
                       Centrally located. The perfect spot for your breaks.
                     </p>
                     <div className="mt-auto">
@@ -191,17 +191,17 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className="md:col-span-5"
           >
-            <Card className="h-full border-none shadow-2xl bg-white text-black overflow-hidden hover:shadow-xl transition-all duration-500 rounded-[2rem] relative group dark:bg-gray-900 dark:text-white">
-              <div className="absolute inset-0 bg-gradient-to-br from-orange-50 to-orange-100 opacity-50 dark:from-gray-800 dark:to-gray-900" />
+            <Card className="h-full border-none shadow-2xl bg-white dark:bg-gray-900 text-black dark:text-white overflow-hidden hover:shadow-xl transition-all duration-500 rounded-[2rem] relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-orange-50 dark:from-gray-800 to-orange-100 dark:to-gray-900 opacity-50" />
               
               <CardContent className="h-full flex flex-col items-center justify-center p-8 text-center relative z-10">
                 <h3 className="text-2xl font-heading font-black mb-6 uppercase tracking-tight">Scan & Pay</h3>
                 
-                <div className="bg-white p-2 rounded-3xl shadow-xl mb-6 transform group-hover:scale-105 transition-transform duration-300 border-4 border-black/5 dark:bg-gray-800">
+                <div className="bg-white dark:bg-gray-800 p-2 rounded-3xl shadow-xl mb-6 transform group-hover:scale-105 transition-transform duration-300 border-4 border-black/5 dark:border-white/5">
                   <img src={assets.paymentQr} alt="Scan to Pay" className="w-56 h-56 object-contain rounded-2xl" />
                 </div>
                 
-                <p className="text-black/60 font-bold text-sm tracking-wide bg-black/5 px-4 py-2 rounded-full dark:text-white/60 dark:bg-white/5">UPI Accepted</p>
+                <p className="text-black/60 dark:text-white/60 font-bold text-sm tracking-wide bg-black/5 dark:bg-white/5 px-4 py-2 rounded-full">UPI Accepted</p>
               </CardContent>
             </Card>
           </motion.div>
@@ -209,17 +209,17 @@ export default function Home() {
       </section>
 
       {/* Famous Items Section */}
-      <section className="py-24 bg-background relative dark:bg-black">
+      <section className="py-24 bg-background dark:bg-black relative">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
              <div>
                 <span className="text-primary font-black uppercase tracking-widest text-xs mb-2 block">Trending Now</span>
-                <h2 className="text-5xl md:text-7xl font-heading font-black text-foreground uppercase tracking-tighter dark:text-white">
+                <h2 className="text-5xl md:text-7xl font-heading font-black text-foreground dark:text-white uppercase tracking-tighter">
                   Campus <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500">Favorites</span>
                 </h2>
              </div>
              <Link href="/menu">
-                <Button variant="secondary" className="rounded-full px-8 h-12 font-bold hover:bg-primary hover:text-white transition-all dark:bg-gray-900">
+                <Button variant="secondary" className="rounded-full px-8 h-12 font-bold hover:bg-primary hover:text-white transition-all dark:bg-gray-900 dark:hover:bg-primary">
                    See All Dishes
                 </Button>
              </Link>

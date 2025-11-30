@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { assets } from "@/lib/assets";
-import { Menu, X, Phone, MapPin, MessageCircle, Moon, Sun } from "lucide-react";
+import { Menu, Phone, MessageCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-background font-sans transition-colors duration-300 selection:bg-primary/30 dark:bg-black dark:text-white">
+    <div className="min-h-screen flex flex-col bg-background dark:bg-black font-sans transition-colors duration-300 selection:bg-primary/30 dark:text-white">
       {/* Navbar */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
@@ -42,11 +42,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <img src={assets.logo} alt="Logo" className="relative h-12 w-12 rounded-full object-cover border-2 border-primary/50 shadow-lg group-hover:scale-105 transition-transform duration-300" />
               </div>
               <div className="flex flex-col justify-center">
-                <span className="font-heading font-black leading-none text-xl md:text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-orange-400 to-orange-600 drop-shadow-md">
+                <span className="font-heading font-black leading-none text-xl md:text-2xl tracking-tight text-white drop-shadow-md">
                   HALL-12 Canteen
                 </span>
-                <span className="hidden md:block text-[10px] font-bold tracking-widest uppercase text-primary/90 drop-shadow-md mt-0.5">
-                  Daffodill's Foods
+                <span className="text-[10px] font-bold tracking-widest uppercase text-primary/90 drop-shadow-md mt-0.5">
+                  by Daffodill's Foods
                 </span>
               </div>
             </a>
@@ -88,12 +88,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </div>
                     <div className="text-center">
                       <h3 className="font-heading font-bold text-xl tracking-tight text-white">HALL-12 Canteen</h3>
-                      <p className="text-primary font-bold uppercase tracking-widest text-[10px] mt-1">Daffodill's Foods</p>
+                      <p className="text-primary font-bold uppercase tracking-widest text-[10px] mt-1">by Daffodill's Foods</p>
                     </div>
                   </div>
                   
                   <nav className="flex flex-col p-6 gap-2">
-                    {navLinks.map((link, index) => (
+                    {navLinks.map((link) => (
                       <Link key={link.href} href={link.href}>
                         <a
                           className={`text-lg font-bold px-4 py-3 rounded-xl transition-all duration-300 flex items-center justify-between group ${
@@ -125,7 +125,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="container mx-auto px-4">
            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-12 border-b border-white/10 pb-12 mb-12">
               <div className="space-y-2">
-                 <h3 className="font-heading font-black text-4xl bg-clip-text text-transparent bg-gradient-to-r from-white to-white/50">HALL-12</h3>
+                 <h3 className="font-heading font-black text-4xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-orange-500">Daffodill's Foods</h3>
                  <p className="text-white/60 max-w-md">Fueling the Engineering Souls with authentic flavors and hygienic meals.</p>
               </div>
               
