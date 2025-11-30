@@ -86,12 +86,24 @@ export default function Feedback() {
                     Your feedback helps us maintain our high standards and serve you better every day.
                  </p>
                  
-                 <div className="bg-white/20 backdrop-blur-md rounded-2xl p-4 border border-white/10">
-                    <div className="flex items-center gap-2 mb-2">
-                       <div className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
-                       <span className="text-xs font-bold uppercase tracking-wider">Response Time</span>
+                 <div className="space-y-4">
+                    <div className="bg-white/20 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+                       <div className="flex items-center gap-2 mb-2">
+                          <div className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
+                          <span className="text-xs font-bold uppercase tracking-wider">Response Time</span>
+                       </div>
+                       <p className="font-bold text-lg">Within 24 Hours</p>
                     </div>
-                    <p className="font-bold text-lg">Within 24 Hours</p>
+                    
+                    <a 
+                      href="https://wa.me/919056011913?text=I%20have%20a%20complaint" 
+                      target="_blank" 
+                      rel="noreferrer"
+                      className="flex items-center justify-center gap-3 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-2xl transition-all hover:scale-105 shadow-lg"
+                    >
+                       <MessageCircle className="h-5 w-5" />
+                       <span>Instant Complaint</span>
+                    </a>
                  </div>
               </div>
            </motion.div>
@@ -120,7 +132,7 @@ export default function Feedback() {
                         <FormItem>
                           <FormLabel className="font-bold uppercase text-xs tracking-wider">Contact Number <span className="text-muted-foreground text-xs font-normal">(Optional)</span></FormLabel>
                           <FormControl>
-                            <Input placeholder="9876543210" {...field} className="bg-secondary/50 h-14 rounded-xl border-transparent focus:border-primary/30 focus:bg-background transition-all font-medium" />
+                            <Input placeholder="10-digit number" {...field} className="bg-secondary/50 h-14 rounded-xl border-transparent focus:border-primary/30 focus:bg-background transition-all font-medium" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
