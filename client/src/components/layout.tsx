@@ -1,22 +1,14 @@
 import { Link, useLocation } from "wouter";
 import { assets } from "@/lib/assets";
-import { Menu, X, Phone, MapPin, MessageCircle, Moon, Sun, Mail } from "lucide-react";
+import { Menu, X, Phone, MapPin, MessageCircle, Moon, Sun } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { useTheme } from "@/components/theme-provider";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const { setTheme, theme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,20 +19,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, []);
 
   const navLinks = [
-    // { href: "/", label: "Home" }, // Removed Home option
     { href: "/menu", label: "Menu" },
     { href: "/about", label: "About" },
     { href: "/feedback", label: "Feedback" },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-background font-sans transition-colors duration-300 selection:bg-primary/30">
+    <div className="min-h-screen flex flex-col bg-background font-sans transition-colors duration-300 selection:bg-primary/30 dark:bg-black dark:text-white">
       {/* Navbar */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
           isScrolled 
-            ? "bg-black/80 backdrop-blur-xl shadow-lg border-white/10 py-3" 
-            : "bg-gradient-to-b from-black/80 to-transparent border-transparent py-6"
+            ? "bg-black/80 backdrop-blur-xl shadow-lg border-white/10 py-3 dark:bg-black/90" 
+            : "bg-gradient-to-b from-black/80 to-transparent border-transparent py-6 dark:from-black/90"
         }`}
       >
         <div className="container mx-auto px-4 flex items-center justify-between">
@@ -51,7 +42,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <img src={assets.logo} alt="Logo" className="relative h-12 w-12 rounded-full object-cover border-2 border-primary/50 shadow-lg group-hover:scale-105 transition-transform duration-300" />
               </div>
               <div className="flex flex-col justify-center">
-                <span className="font-heading font-bold leading-none text-xl md:text-2xl tracking-tight text-white drop-shadow-md">
+                <span className="font-heading font-black leading-none text-xl md:text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-orange-400 to-orange-600 drop-shadow-md">
                   HALL-12 Canteen
                 </span>
                 <span className="hidden md:block text-[10px] font-bold tracking-widest uppercase text-primary/90 drop-shadow-md mt-0.5">
@@ -78,44 +69,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </Link>
               ))}
             </nav>
-
-            {/* Theme Toggle */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full h-9 w-9 text-white hover:bg-white/10 hover:text-white transition-colors duration-300 ml-2">
-                  <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                  <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                  <span className="sr-only">Toggle theme</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="rounded-xl border-border/50 backdrop-blur-xl bg-background/95">
-                <DropdownMenuItem onClick={() => setTheme("light")}>Light</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme("dark")}>Dark</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme("system")}>System</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </div>
 
           {/* Mobile Nav */}
           <div className="flex items-center gap-2 md:hidden">
-             {/* Mobile Theme Toggle */}
-             <Button 
-                variant="ghost" 
-                size="icon" 
-                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="rounded-full text-white hover:bg-white/10"
-             >
-                <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-             </Button>
-
             <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 rounded-full">
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-full sm:w-[300px] border-l border-white/10 bg-black/95 backdrop-blur-3xl text-white p-0">
+              <SheetContent side="right" className="w-full sm:w-[300px] border-l border-white/10 bg-black/95 backdrop-blur-3xl text-white p-0 dark:bg-black">
                 <div className="flex flex-col h-full">
                   <div className="flex flex-col items-center justify-center pt-12 pb-8 gap-4 bg-white/5">
                     <div className="relative">
@@ -157,7 +121,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Footer */}
-      <footer className="bg-black text-white py-16 relative overflow-hidden">
+      <footer className="bg-black text-white py-16 relative overflow-hidden dark:bg-black">
         <div className="container mx-auto px-4">
            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-12 border-b border-white/10 pb-12 mb-12">
               <div className="space-y-2">

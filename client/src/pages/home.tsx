@@ -53,12 +53,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="w-full overflow-x-hidden bg-background">
+    <div className="w-full overflow-x-hidden bg-background dark:bg-black">
       {/* Hero Section - Redesigned */}
       <section className="relative h-[100vh] w-full overflow-hidden flex items-center justify-center bg-black">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-           <div className="absolute inset-0 bg-black/40 z-10" /> {/* Reduced opacity for clearer image */}
+           <div className="absolute inset-0 bg-black/40 z-10" />
            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60 z-10" />
            <motion.div 
             initial={{ scale: 1.1 }}
@@ -117,6 +117,7 @@ export default function Home() {
                </div>
                <div className="flex items-center gap-2 bg-white/5 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/10">
                   <Phone className="h-5 w-5 text-primary" />
+                  <span className="text-primary font-bold">Delivery:</span>
                   <a href="tel:6296336890" className="hover:text-white transition-colors">6296336890</a>
                </div>
             </div>
@@ -153,7 +154,7 @@ export default function Home() {
               rel="noreferrer"
               className="group block h-full"
             >
-              <Card className="h-full border-none shadow-2xl bg-card/50 backdrop-blur-2xl overflow-hidden hover:shadow-primary/20 transition-all duration-500 ring-1 ring-border/50 rounded-[2rem] group-hover:ring-primary/50">
+              <Card className="h-full border-none shadow-2xl bg-card/50 backdrop-blur-2xl overflow-hidden hover:shadow-primary/20 transition-all duration-500 ring-1 ring-border/50 rounded-[2rem] group-hover:ring-primary/50 dark:bg-gray-900">
                 <CardContent className="p-0 flex flex-col md:flex-row h-full min-h-[300px]">
                   <div className="relative md:w-1/2 overflow-hidden h-56 md:h-auto">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
@@ -168,7 +169,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="p-8 md:w-1/2 flex flex-col justify-center bg-gradient-to-br from-card to-secondary/50">
+                  <div className="p-8 md:w-1/2 flex flex-col justify-center bg-gradient-to-br from-card to-secondary/50 dark:from-gray-800 dark:to-gray-900">
                     <h3 className="text-3xl font-heading font-black mb-4 uppercase leading-none">Find Us <br/> on Campus</h3>
                     <p className="text-muted-foreground mb-8 font-medium">
                       Centrally located. The perfect spot for your breaks.
@@ -182,7 +183,7 @@ export default function Home() {
             </a>
           </motion.div>
 
-          {/* QR Scanner Card - UPDATED */}
+          {/* QR Scanner Card */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -190,17 +191,17 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className="md:col-span-5"
           >
-            <Card className="h-full border-none shadow-2xl bg-white text-black overflow-hidden hover:shadow-xl transition-all duration-500 rounded-[2rem] relative group">
-              <div className="absolute inset-0 bg-gradient-to-br from-orange-50 to-orange-100 opacity-50" />
+            <Card className="h-full border-none shadow-2xl bg-white text-black overflow-hidden hover:shadow-xl transition-all duration-500 rounded-[2rem] relative group dark:bg-gray-900 dark:text-white">
+              <div className="absolute inset-0 bg-gradient-to-br from-orange-50 to-orange-100 opacity-50 dark:from-gray-800 dark:to-gray-900" />
               
               <CardContent className="h-full flex flex-col items-center justify-center p-8 text-center relative z-10">
                 <h3 className="text-2xl font-heading font-black mb-6 uppercase tracking-tight">Scan & Pay</h3>
                 
-                <div className="bg-white p-2 rounded-3xl shadow-xl mb-6 transform group-hover:scale-105 transition-transform duration-300 border-4 border-black/5">
+                <div className="bg-white p-2 rounded-3xl shadow-xl mb-6 transform group-hover:scale-105 transition-transform duration-300 border-4 border-black/5 dark:bg-gray-800">
                   <img src={assets.paymentQr} alt="Scan to Pay" className="w-56 h-56 object-contain rounded-2xl" />
                 </div>
                 
-                <p className="text-black/60 font-bold text-sm tracking-wide bg-black/5 px-4 py-2 rounded-full">UPI Accepted</p>
+                <p className="text-black/60 font-bold text-sm tracking-wide bg-black/5 px-4 py-2 rounded-full dark:text-white/60 dark:bg-white/5">UPI Accepted</p>
               </CardContent>
             </Card>
           </motion.div>
@@ -208,17 +209,17 @@ export default function Home() {
       </section>
 
       {/* Famous Items Section */}
-      <section className="py-24 bg-background relative">
+      <section className="py-24 bg-background relative dark:bg-black">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
              <div>
                 <span className="text-primary font-black uppercase tracking-widest text-xs mb-2 block">Trending Now</span>
-                <h2 className="text-5xl md:text-7xl font-heading font-black text-foreground uppercase tracking-tighter">
+                <h2 className="text-5xl md:text-7xl font-heading font-black text-foreground uppercase tracking-tighter dark:text-white">
                   Campus <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500">Favorites</span>
                 </h2>
              </div>
              <Link href="/menu">
-                <Button variant="secondary" className="rounded-full px-8 h-12 font-bold hover:bg-primary hover:text-white transition-all">
+                <Button variant="secondary" className="rounded-full px-8 h-12 font-bold hover:bg-primary hover:text-white transition-all dark:bg-gray-900">
                    See All Dishes
                 </Button>
              </Link>
