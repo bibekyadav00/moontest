@@ -1,16 +1,46 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { insertFeedbackSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // Feedback API endpoint
+  app.post("/api/feedback", async (req, res) => {
+    try {
+      // Validate request body
+      const validatedData = insertFeedbackSchema.parse(req.body);
+      
+      // Save to storage
+      const feedback = await storage.createFeedback(validatedData);
+      
+      // TODO: Add Google Sheets integration here to save to spreadsheet
+      // For now, just respond with success
+      res.json({ 
+        success: true, 
+        message: "Feedback received successfully",
+        data: feedback 
+      });
+    } catch (error) {
+      console.error("Feedback submission error:", error);
+      res.status(400).json({ 
+        success: false, 
+        message: error instanceof Error ? error.message : "Invalid feedback data" 
+      });
+    }
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  // Get all feedback (for admin/testing)
+  app.get("/api/feedback", async (req, res) => {
+    try {
+      const feedbacks = await storage.getAllFeedback();
+      res.json(feedbacks);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch feedback" });
+    }
+  });
 
   return httpServer;
 }

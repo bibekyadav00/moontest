@@ -41,14 +41,32 @@ export default function Feedback() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: "Feedback Sent!",
-      description: "Thanks for helping us level up. 🚀",
-    });
-    form.reset();
-    setRating(0);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    try {
+      const response = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to submit feedback");
+      }
+
+      toast({
+        title: "Feedback Sent!",
+        description: "Thanks for helping us level up. 🚀",
+      });
+      form.reset();
+      setRating(0);
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send feedback. Please try again.",
+        variant: "destructive",
+      });
+      console.error("Feedback error:", error);
+    }
   }
 
   return (
