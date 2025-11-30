@@ -4,9 +4,9 @@ import hero3 from "@assets/hero3_1764499286881.jpg";
 import hero4 from "@assets/hero4_1764499418663.jpg";
 import logo from "@assets/logo_1764503143026.png";
 import paymentQr from "@assets/paymentqr_1764499286880.jpg";
-import muttonBiryani from "@assets/stock_images/mutton_biryani_0faef0d4.jpg";
-import muttonCurry from "@assets/stock_images/mutton_curry_6653d6bb.jpg";
-import chickenBiryani from "@assets/stock_images/chicken_biryani_10a6ba31.jpg";
+import muttonBiryani from "@assets/generated_images/indian_mutton_biryani_plated_beautifully.png";
+import muttonCurry from "@assets/generated_images/indian_mutton_curry_in_steel_bowl.png";
+import chickenBiryani from "@assets/generated_images/indian_chicken_biryani_plated_elegantly.png";
 import mapImage from "@assets/map_1764503373157.png";
 
 export const assets = {
