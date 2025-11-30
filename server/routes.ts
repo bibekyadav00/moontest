@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertFeedbackSchema } from "@shared/schema";
+import { appendFeedbackToSheet } from "./utils/googleSheets";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -16,8 +17,14 @@ export async function registerRoutes(
       // Save to storage
       const feedback = await storage.createFeedback(validatedData);
       
-      // TODO: Add Google Sheets integration here to save to spreadsheet
-      // For now, just respond with success
+      // Save to Google Sheets
+      try {
+        await appendFeedbackToSheet(feedback);
+      } catch (sheetsError) {
+        console.error("Failed to save to Google Sheets:", sheetsError);
+        // Continue anyway - don't fail the request if sheets fails
+      }
+      
       res.json({ 
         success: true, 
         message: "Feedback received successfully",

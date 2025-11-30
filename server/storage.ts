@@ -40,8 +40,10 @@ export class MemStorage implements IStorage {
   async createFeedback(insertFeedback: InsertFeedback): Promise<Feedback> {
     const id = randomUUID();
     const feedback: Feedback = {
-      ...insertFeedback,
       id,
+      contact: insertFeedback.contact || null,
+      rating: insertFeedback.rating,
+      message: insertFeedback.message,
       createdAt: new Date(),
     };
     this.feedbacks.push(feedback);
