@@ -54,16 +54,17 @@ export default function Home() {
 
   return (
     <div className="w-full overflow-x-hidden bg-background">
-      {/* Hero Section */}
-      <section className="relative h-[110vh] w-full overflow-hidden flex items-center justify-center">
-        {/* Background Image with Zoom Effect */}
+      {/* Hero Section - Redesigned */}
+      <section className="relative h-[100vh] w-full overflow-hidden flex items-center justify-center bg-black">
+        {/* Background Image */}
         <div className="absolute inset-0 z-0">
-           <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/50 to-background z-10" />
+           <div className="absolute inset-0 bg-black/40 z-10" /> {/* Reduced opacity for clearer image */}
+           <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60 z-10" />
            <motion.div 
             initial={{ scale: 1.1 }}
             animate={{ scale: 1.05 }}
             transition={{ duration: 20, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
-            className="w-full h-full grayscale-[30%] contrast-125"
+            className="w-full h-full"
           >
             <img 
               src={assets.hero3} 
@@ -73,113 +74,78 @@ export default function Home() {
           </motion.div>
         </div>
         
-        <div className="relative z-20 container mx-auto px-4 pt-20 flex flex-col items-center md:items-start">
+        <div className="relative z-20 container mx-auto px-4 flex flex-col items-center text-center mt-10">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-5xl text-center md:text-left"
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="max-w-4xl"
           >
-             {/* Status Badge */}
-             <div className="mb-8 inline-flex">
+             {/* Open Status Pill */}
+             <div className="mb-6 inline-block">
                {isOpen ? (
-                  <div className="flex items-center gap-2 bg-green-500/10 backdrop-blur-md border border-green-500/20 text-green-500 px-4 py-2 rounded-full">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                  <div className="flex items-center gap-2 bg-green-500 text-black px-4 py-1.5 rounded-full shadow-[0_0_20px_-5px_rgba(34,197,94,0.6)]">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
                     </span>
-                    <span className="text-xs font-black uppercase tracking-widest">Serving Now</span>
+                    <span className="text-xs font-black uppercase tracking-widest">Serving Fresh</span>
                   </div>
                ) : (
-                  <div className="flex items-center gap-2 bg-red-500/10 backdrop-blur-md border border-red-500/20 text-red-500 px-4 py-2 rounded-full">
-                    <span className="h-2 w-2 rounded-full bg-red-500"></span>
-                    <span className="text-xs font-black uppercase tracking-widest">Closed</span>
+                  <div className="flex items-center gap-2 bg-red-600 text-white px-4 py-1.5 rounded-full shadow-[0_0_20px_-5px_rgba(220,38,38,0.6)]">
+                    <span className="h-2.5 w-2.5 rounded-full bg-white"></span>
+                    <span className="text-xs font-black uppercase tracking-widest">Closed Now</span>
                   </div>
                )}
              </div>
 
-            <h1 className="font-heading font-black text-6xl md:text-8xl lg:text-9xl mb-4 leading-[0.9] text-foreground tracking-tighter mix-blend-overlay opacity-50 absolute select-none pointer-events-none -top-20 -left-10 hidden md:block">
+            <h1 className="font-heading font-black text-6xl md:text-8xl lg:text-9xl mb-2 leading-none text-white tracking-tight drop-shadow-2xl">
               DAFFODILL'S
             </h1>
-
-            <h1 className="font-heading font-black text-5xl md:text-7xl lg:text-8xl mb-6 leading-[1.1] text-white drop-shadow-2xl tracking-tight">
-              DAFFODILL'S <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-orange-400 to-yellow-400 animate-gradient-x">FOODS</span>
+            <h1 className="font-heading font-black text-6xl md:text-8xl lg:text-9xl mb-8 leading-none text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500 tracking-tight drop-shadow-2xl">
+              FOODS
             </h1>
             
-            <p className="text-xl md:text-2xl font-bold text-white/80 mb-10 max-w-2xl leading-relaxed uppercase tracking-widest border-l-4 border-primary pl-6">
-              FUELING THE <br/> ENGINEERING SOULS
+            <p className="text-lg md:text-2xl font-bold text-white/90 mb-10 max-w-2xl mx-auto uppercase tracking-widest">
+              Fueling the Engineering Souls
             </p>
 
-            {/* Glass Stats */}
-            <div className="grid grid-cols-2 md:flex gap-4 mb-12 w-full md:w-auto">
-              <div className="bg-white/5 backdrop-blur-lg p-4 rounded-2xl border border-white/10 flex items-center gap-3 group hover:bg-white/10 transition-colors">
-                <div className="bg-primary/20 p-2 rounded-full group-hover:scale-110 transition-transform">
-                   <Clock className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <span className="text-[10px] text-white/50 uppercase tracking-widest font-bold block">Open Till</span>
-                  <span className="text-sm md:text-base font-bold text-white">Midnight</span>
-                </div>
-              </div>
-              
-              <div className="bg-white/5 backdrop-blur-lg p-4 rounded-2xl border border-white/10 flex items-center gap-3 group hover:bg-white/10 transition-colors">
-                <div className="bg-primary/20 p-2 rounded-full group-hover:scale-110 transition-transform">
-                   <Phone className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <span className="text-[10px] text-white/50 uppercase tracking-widest font-bold block">Delivery</span>
-                  <span className="text-sm md:text-base font-bold text-white">6296336890</span>
-                </div>
-              </div>
+            <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-12 text-white/80 font-medium">
+               <div className="flex items-center gap-2 bg-white/5 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/10">
+                  <Clock className="h-5 w-5 text-primary" />
+                  <span>8:00 AM - 12:00 Midnight</span>
+               </div>
+               <div className="flex items-center gap-2 bg-white/5 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/10">
+                  <Phone className="h-5 w-5 text-primary" />
+                  <a href="tel:6296336890" className="hover:text-white transition-colors">6296336890</a>
+               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center w-full max-w-md mx-auto">
               <Link href="/menu">
-                <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-black text-lg px-8 h-16 rounded-full shadow-[0_0_40px_-10px_rgba(249,115,22,0.5)] hover:shadow-[0_0_60px_-15px_rgba(249,115,22,0.6)] transition-all hover:scale-105 w-full sm:w-auto">
-                  <BookOpen className="mr-2 h-5 w-5" /> VIEW MENU
+                <Button size="lg" className="bg-primary text-black hover:bg-white hover:text-black font-black text-lg px-10 h-14 rounded-full shadow-[0_0_30px_-5px_rgba(249,115,22,0.5)] transition-all w-full sm:w-auto">
+                  VIEW MENU
                 </Button>
               </Link>
-              <Button variant="outline" size="lg" className="bg-transparent border-2 border-white/20 text-white hover:bg-white hover:text-black font-black text-lg px-8 h-16 rounded-full transition-all w-full sm:w-auto backdrop-blur-sm" asChild>
+              <Button variant="outline" size="lg" className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black font-black text-lg px-10 h-14 rounded-full transition-all w-full sm:w-auto" asChild>
                 <a href="https://maps.app.goo.gl/61oVW3TDouptnYjg7" target="_blank" rel="noreferrer">
-                  <MapPin className="mr-2 h-5 w-5" /> LOCATE US
+                  LOCATE US
                 </a>
               </Button>
             </div>
           </motion.div>
         </div>
-
-        {/* Marquee */}
-        <div className="absolute bottom-0 left-0 w-full bg-primary text-primary-foreground py-3 overflow-hidden z-30 rotate-1 scale-105 shadow-2xl">
-           <div className="animate-marquee whitespace-nowrap flex gap-12 items-center font-heading font-black text-xl md:text-2xl uppercase tracking-tight">
-              <span>Open Late Night</span>
-              <span className="h-2 w-2 rounded-full bg-current" />
-              <span>Fresh Ingredients</span>
-              <span className="h-2 w-2 rounded-full bg-current" />
-              <span>Student Friendly Prices</span>
-              <span className="h-2 w-2 rounded-full bg-current" />
-              <span>Hygienic Kitchen</span>
-              <span className="h-2 w-2 rounded-full bg-current" />
-              <span>Campus Delivery</span>
-              <span className="h-2 w-2 rounded-full bg-current" />
-              <span>Open Late Night</span>
-              <span className="h-2 w-2 rounded-full bg-current" />
-              <span>Fresh Ingredients</span>
-              <span className="h-2 w-2 rounded-full bg-current" />
-              <span>Student Friendly Prices</span>
-           </div>
-        </div>
       </section>
 
       {/* Info Cards Section (Floating) */}
-      <section className="relative z-30 -mt-12 container mx-auto px-4 pb-20">
+      <section className="relative z-30 -mt-20 container mx-auto px-4 pb-20">
         <div className="grid md:grid-cols-12 gap-6">
           {/* Map Card */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="md:col-span-8"
+            className="md:col-span-7"
           >
             <a 
               href="https://maps.app.goo.gl/61oVW3TDouptnYjg7" 
@@ -189,7 +155,7 @@ export default function Home() {
             >
               <Card className="h-full border-none shadow-2xl bg-card/50 backdrop-blur-2xl overflow-hidden hover:shadow-primary/20 transition-all duration-500 ring-1 ring-border/50 rounded-[2rem] group-hover:ring-primary/50">
                 <CardContent className="p-0 flex flex-col md:flex-row h-full min-h-[300px]">
-                  <div className="relative md:w-1/2 overflow-hidden h-48 md:h-auto">
+                  <div className="relative md:w-1/2 overflow-hidden h-56 md:h-auto">
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
                     <img 
                       src={assets.mapImage} 
@@ -199,9 +165,6 @@ export default function Home() {
                     <div className="absolute bottom-6 left-6 z-20">
                        <span className="bg-white text-black text-xs font-black uppercase px-3 py-1 rounded-full mb-2 inline-block">Navigation</span>
                        <h3 className="text-white font-heading font-bold text-2xl">Hall-12</h3>
-                    </div>
-                    <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md p-2 rounded-full z-20 group-hover:rotate-45 transition-transform">
-                      <ArrowRight className="text-white h-6 w-6" />
                     </div>
                   </div>
 
@@ -219,34 +182,32 @@ export default function Home() {
             </a>
           </motion.div>
 
-          {/* QR Scanner Card */}
+          {/* QR Scanner Card - UPDATED */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="md:col-span-4"
+            className="md:col-span-5"
           >
-            <Card className="h-full border-none shadow-2xl bg-gradient-to-b from-primary to-orange-600 text-white overflow-hidden hover:shadow-primary/40 transition-all duration-500 rounded-[2rem] relative group">
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay" />
-              <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/20 rounded-full blur-3xl group-hover:bg-white/30 transition-colors" />
+            <Card className="h-full border-none shadow-2xl bg-white text-black overflow-hidden hover:shadow-xl transition-all duration-500 rounded-[2rem] relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-orange-50 to-orange-100 opacity-50" />
               
               <CardContent className="h-full flex flex-col items-center justify-center p-8 text-center relative z-10">
-                <Zap className="h-8 w-8 mb-4 animate-pulse" />
-                <h3 className="text-2xl font-heading font-black mb-6 uppercase tracking-tight">Flash Pay</h3>
+                <h3 className="text-2xl font-heading font-black mb-6 uppercase tracking-tight">Scan & Pay</h3>
                 
-                <div className="bg-white p-3 rounded-2xl shadow-2xl mb-6 transform group-hover:scale-105 transition-transform duration-300 rotate-3 group-hover:rotate-0">
-                  <img src={assets.paymentQr} alt="Scan to Pay" className="w-32 h-32 object-contain" />
+                <div className="bg-white p-2 rounded-3xl shadow-xl mb-6 transform group-hover:scale-105 transition-transform duration-300 border-4 border-black/5">
+                  <img src={assets.paymentQr} alt="Scan to Pay" className="w-56 h-56 object-contain rounded-2xl" />
                 </div>
                 
-                <p className="text-white/80 font-bold text-sm tracking-wide">UPI Accepted Here</p>
+                <p className="text-black/60 font-bold text-sm tracking-wide bg-black/5 px-4 py-2 rounded-full">UPI Accepted</p>
               </CardContent>
             </Card>
           </motion.div>
         </div>
       </section>
 
-      {/* Famous Items Section - Bento Grid Style */}
+      {/* Famous Items Section */}
       <section className="py-24 bg-background relative">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
@@ -272,7 +233,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <div className="group relative h-[450px] rounded-[2rem] overflow-hidden cursor-pointer">
+                <div className="group relative h-[450px] rounded-[2rem] overflow-hidden cursor-pointer shadow-lg">
                    <img 
                       src={item.image} 
                       alt={item.name} 

@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { MENU_ITEMS, MenuItem } from "@/lib/menu-data";
 import { Input } from "@/components/ui/input";
-import { Search, Leaf, Drumstick, Egg, Star, Flame, Filter } from "lucide-react";
+import { Search, Flame } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const TypeIcon = ({ type }: { type: MenuItem['type'] }) => {
   if (type === 'veg') return <div className="h-5 w-5 rounded-md border-2 border-green-500 p-[3px] flex items-center justify-center shadow-[0_0_10px_-3px_rgba(34,197,94,0.5)]"><div className="h-2.5 w-2.5 rounded-full bg-green-500" /></div>;
@@ -44,7 +44,7 @@ export default function Menu() {
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6"
+          className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6"
         >
           <div>
              <span className="text-primary font-black tracking-widest uppercase text-xs mb-2 block flex items-center gap-2">
@@ -59,26 +59,26 @@ export default function Menu() {
           </div>
         </motion.div>
 
-        {/* Filters & Search - Floating Glass Bar */}
-        <div className="sticky top-24 z-40 mb-12">
-          <div className="bg-background/60 backdrop-blur-xl border border-white/10 p-2 rounded-full shadow-2xl flex flex-col md:flex-row gap-2 items-center">
+        {/* Filters & Search - Redesigned for Mobile */}
+        <div className="sticky top-20 z-40 mb-12">
+          <div className="bg-background/80 backdrop-blur-xl border border-white/10 p-3 md:p-2 rounded-3xl md:rounded-full shadow-2xl flex flex-col md:flex-row gap-3 items-center">
             <div className="relative w-full md:w-96 group">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-primary transition-colors" />
               <Input
                 placeholder="Search for dishes..."
-                className="pl-12 h-12 rounded-full bg-secondary/50 border-transparent focus:border-primary/30 focus:bg-background transition-all text-lg"
+                className="pl-12 h-12 rounded-2xl md:rounded-full bg-secondary/50 border-transparent focus:border-primary/30 focus:bg-background transition-all text-lg w-full"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
 
-            <div className="w-full h-[1px] md:w-[1px] md:h-8 bg-border/50 mx-2" />
+            <div className="w-full h-[1px] md:w-[1px] md:h-8 bg-border/50 mx-0 md:mx-2" />
 
             <Tabs defaultValue="all" value={activeFilter} onValueChange={setActiveFilter} className="w-full md:w-auto">
-              <TabsList className="grid w-full grid-cols-3 h-12 rounded-full p-1 bg-secondary/50">
-                <TabsTrigger value="all" className="rounded-full font-bold data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-md transition-all">All</TabsTrigger>
-                <TabsTrigger value="veg" className="rounded-full font-bold data-[state=active]:bg-green-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all">Veg</TabsTrigger>
-                <TabsTrigger value="non-veg" className="rounded-full font-bold data-[state=active]:bg-red-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all">Non-Veg</TabsTrigger>
+              <TabsList className="grid w-full grid-cols-3 h-12 rounded-2xl md:rounded-full p-1 bg-secondary/50">
+                <TabsTrigger value="all" className="rounded-xl md:rounded-full font-bold data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-md transition-all">All</TabsTrigger>
+                <TabsTrigger value="veg" className="rounded-xl md:rounded-full font-bold data-[state=active]:bg-green-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all">Veg</TabsTrigger>
+                <TabsTrigger value="non-veg" className="rounded-xl md:rounded-full font-bold data-[state=active]:bg-red-500 data-[state=active]:text-white data-[state=active]:shadow-lg transition-all">Non-Veg</TabsTrigger>
               </TabsList>
             </Tabs>
           </div>
@@ -104,7 +104,7 @@ export default function Menu() {
                 transition={{ delay: categoryIndex * 0.05 }}
               >
                 <div className="flex items-center gap-6 mb-10">
-                  <h2 className="text-4xl md:text-5xl font-heading font-black text-foreground/90 uppercase tracking-tighter">
+                  <h2 className="text-3xl md:text-5xl font-heading font-black text-foreground/90 uppercase tracking-tighter">
                     {category}
                   </h2>
                   <div className="h-[2px] flex-1 bg-gradient-to-r from-primary/50 via-primary/20 to-transparent rounded-full" />
