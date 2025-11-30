@@ -113,7 +113,7 @@ export default function Home() {
             <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-12 text-white/80 font-medium">
                <div className="flex items-center gap-2 bg-white/5 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/10">
                   <Clock className="h-5 w-5 text-primary" />
-                  <span>8:00 AM - 12:00 Midnight</span>
+                  <span>8:00 AM - 12:00 Midnight | 365 Days</span>
                </div>
                <div className="flex items-center gap-2 bg-white/5 backdrop-blur-sm px-4 py-2 rounded-lg border border-white/10">
                   <Phone className="h-5 w-5 text-primary" />
