@@ -48,13 +48,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <a className="flex items-center gap-3 group">
               <div className="relative">
                 <div className="absolute inset-0 bg-primary/50 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <img src={assets.logo} alt="Logo" className="relative h-12 w-12 rounded-full object-cover border-2 border-primary/50 shadow-lg group-hover:scale-105 transition-transform duration-300" />
+                <img src={assets.logo} alt="Logo" className="relative h-16 w-16 rounded-full object-cover border-2 border-primary/50 shadow-lg group-hover:scale-110 transition-transform duration-300" />
               </div>
               <div className="flex flex-col">
-                <span className={`font-heading font-bold leading-none text-lg tracking-tight transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white drop-shadow-md"}`}>
-                  HALL-12
+                <span className={`font-heading font-bold leading-none text-xl tracking-tight transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white drop-shadow-md"}`}>
+                  HALL-12 Canteen
                 </span>
-                <span className={`text-[10px] font-medium tracking-wider uppercase transition-colors duration-300 ${isScrolled ? "text-muted-foreground" : "text-white/80 drop-shadow-md"}`}>
+                <span className={`text-[11px] font-medium tracking-wider uppercase transition-colors duration-300 ${isScrolled ? "text-muted-foreground" : "text-white/80 drop-shadow-md"}`}>
                   Daffodill's Foods
                 </span>
               </div>
@@ -125,7 +125,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                        <img src={assets.logo} alt="Logo" className="relative h-24 w-24 rounded-full border-4 border-primary/20 shadow-xl" />
                     </div>
                      <div className="text-center">
-                       <h3 className="font-heading font-bold text-2xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-orange-500">HALL-12</h3>
+                       <h3 className="font-heading font-bold text-2xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-orange-500">HALL-12 Canteen</h3>
                        <p className="text-sm text-muted-foreground">Daffodill's Foods</p>
                      </div>
                   </div>
@@ -168,61 +168,40 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="container mx-auto px-4 grid md:grid-cols-3 gap-12 relative z-10">
           
           {/* Column 1: Info */}
-          <div className="space-y-6">
-            <div>
-              <h3 className="font-heading font-bold text-2xl mb-2 text-primary">HALL-12 Canteen</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-                Experience the taste of home with our hygienic, high-quality meals. Fueling engineering souls, one plate at a time.
-              </p>
-            </div>
-            <div className="flex items-start gap-3 text-sm text-muted-foreground group">
-              <div className="bg-primary/10 p-2 rounded-full group-hover:bg-primary/20 transition-colors">
-                <MapPin className="h-4 w-4 text-primary" />
-              </div>
-              <a href="https://maps.app.goo.gl/61oVW3TDouptnYjg7" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors mt-1">
-                Hall-12, NIT Durgapur<br/>
-                West Bengal, India
+          <div className="space-y-4 text-center md:text-left">
+            <h3 className="font-heading font-bold text-xl text-primary">HALL-12 Canteen</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Experience the taste of home with our hygienic, high-quality meals. Fueling engineering souls, one plate at a time.
+            </p>
+            <div className="flex items-center justify-center md:justify-start gap-2 text-sm text-muted-foreground">
+              <MapPin className="h-4 w-4 text-primary" />
+              <a href="https://maps.app.goo.gl/61oVW3TDouptnYjg7" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">
+                Hall-12, NIT Durgapur
               </a>
             </div>
           </div>
 
           {/* Column 2: Delivery & Contact */}
-          <div className="space-y-6">
-            <h4 className="font-heading font-bold text-lg relative inline-block">
-              Quick Contact
-              <span className="absolute -bottom-1 left-0 w-1/2 h-0.5 bg-primary rounded-full" />
-            </h4>
-            <div className="space-y-4">
-              <a href="tel:6296336890" className="flex items-center gap-4 p-3 rounded-xl bg-secondary/50 hover:bg-secondary transition-all group border border-transparent hover:border-primary/20">
-                <div className="bg-primary/10 p-2 rounded-full group-hover:bg-primary text-primary group-hover:text-primary-foreground transition-colors">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Delivery (Prepay)</p>
-                  <p className="font-bold text-foreground">6296336890</p>
-                </div>
-              </a>
-              
-              <a href="https://wa.me/919056011913" target="_blank" rel="noreferrer" className="flex items-center gap-4 p-3 rounded-xl bg-green-500/5 hover:bg-green-500/10 transition-all group border border-transparent hover:border-green-500/20">
-                <div className="bg-green-500/10 p-2 rounded-full group-hover:bg-green-500 text-green-600 group-hover:text-white transition-colors">
-                  <MessageCircle className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Complaints & Feedback</p>
-                  <p className="font-bold text-foreground">+91-9056011913</p>
-                </div>
-              </a>
+          <div className="space-y-4 text-center md:text-left">
+            <h4 className="font-heading font-bold text-lg">Quick Contact</h4>
+            <div className="space-y-2">
+              <p className="text-sm">
+                <span className="text-muted-foreground uppercase tracking-wider text-xs block mb-1">Delivery (Prepay)</span>
+                <a href="tel:6296336890" className="font-bold hover:text-primary text-lg">6296336890</a>
+              </p>
+              <p className="text-sm">
+                <span className="text-muted-foreground uppercase tracking-wider text-xs block mb-1">Complaints</span>
+                <a href="https://wa.me/919056011913" target="_blank" rel="noreferrer" className="font-bold hover:text-green-500 text-lg">+91-9056011913</a>
+              </p>
             </div>
           </div>
 
           {/* Column 3: Developer */}
-          <div className="md:text-right space-y-4 flex flex-col md:items-end">
+          <div className="text-center md:text-right space-y-2">
             <h4 className="font-heading font-bold text-lg">Developed By</h4>
-            <div className="bg-card border border-border/50 p-4 rounded-2xl shadow-sm inline-block text-left md:text-right">
-              <p className="text-base font-bold text-foreground">Bibek Yadav</p>
-              <p className="text-xs text-primary font-medium">CSE, Final Year</p>
-            </div>
-            <p className="text-xs text-muted-foreground pt-8">© 2025 Daffodill's Foods. All rights reserved.</p>
+            <p className="text-base font-bold text-foreground">Bibek Yadav</p>
+            <p className="text-xs text-primary font-medium">CSE, Final Year</p>
+            <p className="text-xs text-muted-foreground pt-4">© 2025 Daffodill's Foods. All rights reserved.</p>
           </div>
 
         </div>

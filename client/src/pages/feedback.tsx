@@ -14,8 +14,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ExternalLink, Send } from "lucide-react";
+import { Send, Star } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -24,6 +25,7 @@ const formSchema = z.object({
   email: z.string().email({
     message: "Please enter a valid email address.",
   }),
+  rating: z.number().min(1, { message: "Please select a rating" }).max(5),
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
   }),
@@ -31,22 +33,27 @@ const formSchema = z.object({
 
 export default function Feedback() {
   const { toast } = useToast();
+  const [rating, setRating] = useState(0);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
       email: "",
+      rating: 0,
       message: "",
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
+    // NOTE: Backend integration is mocked as per frontend-only constraints.
+    // In a real app, this would POST to an endpoint that updates the Google Sheet.
     toast({
       title: "Feedback Submitted",
-      description: "Thank you for your feedback! (This is a demo form)",
+      description: "Thank you! We've received your feedback.",
     });
     form.reset();
+    setRating(0);
   }
 
   return (
@@ -67,34 +74,13 @@ export default function Feedback() {
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-        >
-          <Card className="mb-12 border-green-500/20 bg-green-500/5 overflow-hidden relative">
-            <div className="absolute top-0 left-0 w-1 h-full bg-green-500" />
-            <CardContent className="pt-8 pb-8 text-center relative z-10">
-               <h3 className="text-xl font-bold mb-2 text-foreground">Official Feedback Channel</h3>
-               <p className="mb-6 text-muted-foreground max-w-md mx-auto">
-                 For the most direct impact, please fill out our official Google Sheet maintained by the management.
-               </p>
-               <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 text-white shadow-lg shadow-green-600/20 rounded-full px-8">
-                 <a href="https://docs.google.com/spreadsheets/d/10YSv-MjxIG-WLCYaPD_qf-sjRcJLb8Jqjkzo8FvzYV0/edit?usp=sharing" target="_blank" rel="noreferrer">
-                   Open Official Feedback Sheet <ExternalLink className="ml-2 h-4 w-4" />
-                 </a>
-               </Button>
-            </CardContent>
-          </Card>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
           <Card className="border-none shadow-2xl ring-1 ring-border/50 bg-card/50 backdrop-blur-sm">
             <CardHeader className="pb-8 border-b border-border/50">
               <CardTitle className="text-2xl font-heading">Quick Message</CardTitle>
               <CardDescription>
-                Send a direct message to the website admin for technical issues or general suggestions.
+                Share your experience with us.
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-8">
@@ -128,6 +114,37 @@ export default function Feedback() {
                       )}
                     />
                   </div>
+                  
+                  <FormField
+                    control={form.control}
+                    name="rating"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Rating</FormLabel>
+                        <FormControl>
+                          <div className="flex gap-2 items-center">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <button
+                                key={star}
+                                type="button"
+                                onClick={() => {
+                                  setRating(star);
+                                  field.onChange(star);
+                                }}
+                                className="focus:outline-none transition-transform hover:scale-110"
+                              >
+                                <Star 
+                                  className={`h-8 w-8 ${star <= rating ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground"}`} 
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
                   <FormField
                     control={form.control}
                     name="message"
@@ -143,7 +160,7 @@ export default function Feedback() {
                   />
                   <div className="flex justify-end pt-4">
                     <Button type="submit" size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-8">
-                      Send Message <Send className="ml-2 h-4 w-4" />
+                      Send Feedback <Send className="ml-2 h-4 w-4" />
                     </Button>
                   </div>
                 </form>

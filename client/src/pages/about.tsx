@@ -70,15 +70,16 @@ export default function About() {
             viewport={{ once: true }}
             className="prose prose-lg dark:prose-invert"
           >
-            <h3 className="text-2xl font-heading font-bold mb-4 text-foreground">A New Chapter in Dining</h3>
+            <h3 className="text-2xl font-heading font-bold mb-4 text-foreground">Backed by Legacy</h3>
             <p className="text-lg leading-relaxed text-muted-foreground mb-6">
-              <span className="font-bold text-primary">Hall-12 Canteen</span> has been newly inaugurated with a refreshed commitment to delivering 
-              high-quality, hygienic, and reliable food services for students and staff.
+              Backed by a strong legacy of operating across multiple states, <span className="font-bold text-primary">Daffodill’s Foods</span> upholds strict hygiene practices, consistent taste, and professional service at every step.
+            </p>
+            <p className="text-lg leading-relaxed text-muted-foreground mb-6">
+               The canteen also provides delivery services across the NIT Durgapur campus, ensuring quick access to fresh meals. Open till midnight, <span className="font-bold text-foreground">Hall-12 Canteen</span> strives to be the preferred choice for everyday meals, late-night cravings, and convenient snacks.
             </p>
             <div className="pl-6 border-l-4 border-primary/30">
               <p className="text-muted-foreground italic">
-                Operated by <span className="font-semibold text-foreground not-italic">Daffodill’s Foods</span>, a trusted vendor with extensive experience 
-                serving renowned institutions like <span className="font-semibold text-foreground not-italic">IIT Dhanbad</span> and <span className="font-semibold text-foreground not-italic">NIT Durgapur</span>.
+                Daffodill’s Foods additionally manages the <span className="font-semibold text-foreground not-italic">NIT Durgapur Guest House kitchen</span>, maintaining premium standards for visitors, campus guests, and students who wish to dine there.
               </p>
             </div>
           </motion.div>
